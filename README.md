@@ -1,2 +1,11 @@
-# Chatterjee_et_al_2027
-CLEM analysis scripts used in Chatterjee et al., 2027
+# Correlative Cryo-LM / Cryo-ET Lipidomics Analysis Scripts
+
+Standalone scripts for preprocessing cryo-fluorescence movies, stitching cryo-EM search maps, performing correlative light and electron microscopy (CLEM) registration, generating 2D cell-body masks from 3D membrane segmentations, and plotting outer-membrane (OM) abundance vs. LipidTox fluorescence, listed in workflow order:
+
+1. **`correct_image_drift.py`** — Subpixel thermal stage-drift correction of multi-frame cryo-LM movies (`*_aligned.tif`) using DoG-filtered phase cross-correlation, with automatic dark-frame detection, drift trajectory plots, and CSV drift summaries.
+2. **`generate_sum_stack.py`** — Sums multi-frame `*_sub*.tif` fluorescence stacks along the frame axis into single 2D summed micrographs (`*_SUM.tif`).
+3. **`background_subtract_2gauss.py`** — Performs 2-Gaussian histogram fit background subtraction (`μ_bg + n·σ_bg`), exporting background-corrected TIFFs (`*_bgcorr.tif`) and optional fit diagnostic plots.
+4. **`mrc_tile_stitcher.py`** — Interactive Napari GUI for loading, manually aligning, phase cross-correlation refining, and fusing multi-tile MRC/TIFF search maps with or without XML stage metadata (supports coordinate JSON import/export and `.mrc`/`.tif` composite fusion).
+5. **`clem_analysis.py`** — Standalone PyQt5 + Matplotlib GUI for fiducial-based CLEM registration across imaging stages (default affine transform, plus projective/similarity/rigid), supporting compound transform chaining, MATLAB-compatible `transform_*.mat` import/export, and fluorescence-on-EM overlay export.
+6. **`generate_cell_masks_from_3d_tiffs.py`** — Builds orientation-independent smooth 2D binary cell-body masks (`*_cell_mask.tiff`, `uint8` 0/255) from 3D inner-membrane (`*IM.tiff`) and optional outer-membrane (`*OM.tiff`) segmentation stacks via PCA axis alignment, lumen wall-tracking, periplasmic OM margin expansion, and Gaussian level-set smoothing (supports single file pair, single Position folder, or batch directory, plus 300 DPI `--qc` overlays).
+7. **`plot_percent_om_vs_scaled_fl.py`** — Plots pooled Replicate 1 + Replicate 2 `% Outer Membrane Volume` against searchmap-scaled average LipidTox fluorescence from `rep1_rep2_combined_scaled_fluorescence.csv`, computing OLS linear regression (`scipy.stats.linregress` slope ± SE, y-intercept ± SE, 95% CIs, residual SE, Pearson $r$, $R^2$, Spearman $\rho$) and exporting 300 DPI PNG + SVG figures with a 95% confidence band and fit-statistics summary.
