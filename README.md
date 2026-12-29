@@ -1,4 +1,4 @@
-# Correlative Cryo-LM / Cryo-ET Lipidomics Analysis Scripts
+# Correlative Cryo-LM / Cryo-ET Analysis Scripts
 
 Standalone scripts for preprocessing cryo-fluorescence movies, stitching cryo-EM search maps, performing correlative light and electron microscopy (CLEM) registration, generating 2D cell-body masks from 3D membrane segmentations, and plotting outer-membrane (OM) abundance vs. LipidTox fluorescence, listed in workflow order:
 
